@@ -3,8 +3,11 @@ from pydantic import BaseModel
 class EspecialidadeCreate(BaseModel):
     nome: str
 
+class EspecialidadeUpdate(BaseModel):
+    nome: str | None = None
+
 class EspecialidadeOut(EspecialidadeCreate):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True

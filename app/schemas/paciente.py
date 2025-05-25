@@ -7,8 +7,18 @@ class PacienteCreate(BaseModel):
     telefone: str
     data_nascimento: datetime.date
 
-class PacienteOut(PacienteCreate):
+class PacienteUpdate(BaseModel):
+    nome: str | None = None
+    email: str | None = None
+    telefone: str | None = None
+    data_nascimento: datetime.date | None = None
+
+class PacienteOut(BaseModel):
     id: int
+    nome: str
+    email: str
+    telefone: str
+    data_nascimento: datetime.date
 
     class Config:
-        orm_mode = True
+        from_attributes = True
