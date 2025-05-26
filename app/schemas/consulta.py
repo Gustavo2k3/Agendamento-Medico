@@ -1,14 +1,18 @@
 from pydantic import BaseModel
-from datetime import date
+from datetime import datetime
 
 class ConsultaCreate(BaseModel):
-    data: date
+    data: datetime
     paciente_id: int
     medico_id: int
+    observacoes: str
+
+class ConsultaUpdate(BaseModel):
+    data: datetime | None = None
     observacoes: str | None = None
 
 class ConsultaOut(ConsultaCreate):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
