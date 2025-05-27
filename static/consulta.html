@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cadastro de Consulta</title>
+  <style>
+    body { font-family: Arial; margin: 2rem; }
+    label { display: block; margin-top: 1rem; }
+    input, select, textarea { width: 100%; padding: 0.5rem; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Agendar Consulta</h1>
+
+  <form id="consulta-form">
+    <label>Data da Consulta:
+      <input type="date" name="data" required />
+    </label>
+
+    <label>Paciente:
+      <select name="paciente_id" required></select>
+    </label>
+
+    <label>Médico:
+      <select name="medico_id" required></select>
+    </label>
+
+    <label>Observações:
+      <textarea name="observacoes" rows="4"></textarea>
+    </label>
+
+    <button type="submit">Agendar</button>
+  </form>
+
+  <p id="mensagem"></p>
+
+  <script>
+    async function carregarSelects() {
+      const pacientes = await fetch("http://127.0.0.1:8000/pacientes/").then(r => r.json());
+      const medicos = await fetch("http://127.0.0.1:8000/medicos/").then(r => r.json());
+
+      const pacienteSelect = document.querySelector('select[name="paciente_id"]');
+      const medicoSelect = document.querySelector('select[name="medico_id"]');
+
+      pacientes.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.nome} (ID: ${p.id})`;
+        pacienteSelect.appendChild(opt);
+      });
+
+      medicos.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = `${m.nome} (ID: ${m.id})`;
+        medicoSelect.appendChild(opt);
+      });
+    }
+
+    document.getElementById("consulta-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const form = e.target;
+      const dados = {
+        data: form.data.value,
+        paciente_id: parseInt(form.paciente_id.value),
+        medico_id: parseInt(form.medico_id.value),
+        observacoes: form.observacoes.value
+      };
+
+      const resp = await fetch("http://127.0.0.1:8000/consultas/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dados)
+      });
+
+      const msg = document.getElementById("mensagem");
+      if (resp.ok) {
+        msg.textContent = "Consulta agendada com sucesso!";
+        msg.style.color = "green";
+        form.reset();
+      } else {
+        msg.textContent = "Erro ao agendar consulta.";
+        msg.style.color = "red";
+      }
+    });
+
+    carregarSelects();
+  </script>
+</body>
+</html>
