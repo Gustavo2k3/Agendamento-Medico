@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Agendamento Médico</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #eee;
+      cursor: pointer;
+    }
+
+    .tab-button.active {
+      background-color: #ccc;
+      font-weight: bold;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      margin-bottom: 10px;
+      width: 100%;
+      padding: 8px;
+    }
+
+    button.submit {
+      margin-top: 10px;
+      padding: 10px 20px;
+    }
+
+    .success {
+      color: green;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Agendamento Médico</h1>
+
+  <div class="tabs">
+    <button class="tab-button active" data-tab="consulta">Agendar Consulta</button>
+    <button class="tab-button" data-tab="paciente">Cadastrar Paciente</button>
+    <button class="tab-button" data-tab="medico">Cadastrar Médico</button>
+    <button class="tab-button" data-tab="especialidade">Cadastrar Especialidade</button>
+  </div>
+
+  <div id="consulta" class="tab-content active">
+    <h2>Agendar Consulta</h2>
+    <form id="consulta-form">
+      <label>Data da Consulta:</label>
+      <input type="date" id="dataConsulta" required />
+
+      <label>Paciente:</label>
+      <select id="pacienteSelect"></select>
+
+      <label>Médico:</label>
+      <select id="medicoSelect"></select>
+
+      <label>Observações:</label>
+      <textarea id="observacoesConsulta"></textarea>
+
+      <button type="submit" class="submit">Agendar</button>
+    </form>
+    <div id="consultaMensagem" class="success"></div>
+  </div>
+
+  <div id="paciente" class="tab-content">
+    <h2>Cadastrar Paciente</h2>
+    <form id="paciente-form">
+      <label>Nome:</label>
+      <input type="text" id="nomePaciente" required />
+
+      <label>Email:</label>
+      <input type="email" id="emailPaciente" />
+
+      <label>Telefone:</label>
+      <input type="tel" id="telefonePaciente" />
+
+      <label>Data de Nascimento:</label>
+      <input type="date" id="dataNascimentoPaciente" required />
+
+      <button type="submit" class="submit">Cadastrar</button>
+    </form>
+    <div id="pacienteMensagem" class="success"></div>
+  </div>
+
+  <div id="medico" class="tab-content">
+    <h2>Cadastrar Médico</h2>
+    <form id="medico-form">
+      <label>Nome:</label>
+      <input type="text" id="nomeMedico" required />
+
+      <label>CRM:</label>
+      <input type="text" id="crmMedico" required />
+
+      <label>Especialidade:</label>
+      <select id="especialidadeSelect"></select>
+
+      <button type="submit" class="submit">Cadastrar</button>
+    </form>
+    <div id="medicoMensagem" class="success"></div>
+  </div>
+
+  <div id="especialidade" class="tab-content">
+    <h2>Cadastrar Especialidade</h2>
+    <form id="especialidade-form">
+      <label>Nome da Especialidade:</label>
+      <input type="text" id="nomeEspecialidade" required />
+
+      <button type="submit" class="submit">Cadastrar</button>
+    </form>
+    <div id="especialidadeMensagem" class="success"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

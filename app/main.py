@@ -17,4 +17,4 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Página inicial com o formulário HTML
 @app.get("/", response_class=FileResponse)
 def carregar_formulario():
-    return FileResponse("static/consulta.html")
+    return FileResponse("static/index.html")
